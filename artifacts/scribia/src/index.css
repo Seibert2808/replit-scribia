@@ -286,6 +286,17 @@
 .animate-enter { animation: fade-in 0.3s ease-out, scale-in 0.3s ease-out; }
 .animate-pulse-dot { animation: pulse-dot 2s ease-in-out infinite; }
 
+/* Carrossel de logos: a trilha tem a lista duplicada, anda metade da
+   largura e reinicia, criando o loop sem emenda visível. */
+@keyframes marquee-left {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.animate-marquee-left { animation: marquee-left 28s linear infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee-left { animation: none; }
+}
+
 /* Stagger children */
 .stagger-children > :nth-child(1) { animation-delay: 0.05s; }
 .stagger-children > :nth-child(2) { animation-delay: 0.10s; }

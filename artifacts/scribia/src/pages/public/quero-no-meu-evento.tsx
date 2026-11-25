@@ -12,7 +12,14 @@ import { PublicHeader } from "@/components/layout/public-header"
 import Footer from "@/components/sections/Footer"
 import { LeadWizardDialog } from "@/components/lead-wizard-dialog"
 import { PricingSimulator, type SimulationResult } from "@/components/organizer/pricing-simulator"
+import { FUNDO_PORTFOLIO } from "@/utils/paleta"
 import heroBg from "@/assets/images/organizadores-hero-bg.jpg"
+import logoRiw from "@/assets/images/events/riw.png"
+import logoLamec from "@/assets/images/events/lamec.png"
+import logoSiaparto2025 from "@/assets/images/events/siaparto-2025.png"
+import logoSiaparto2026 from "@/assets/images/events/siaparto-2026.png"
+import logoEneon from "@/assets/images/events/eneon.png"
+import logoWhatsNext from "@/assets/images/events/whats-next-mci.png"
 import {
   BookOpen,
   Share2,
@@ -45,6 +52,18 @@ const RIW_PROOF = {
   engagementRate: 68,
   audioHours: 21,
   livebooks: 23,
+}
+
+// Fonte: consulta direta ao banco de produção (event_participants, lecture_access,
+// lecture_materials), em 25/11/2026. O maior evento já processado pelo ScribIA.
+const SIAPARTO_PROOF = {
+  title: "SIAPARTO 2026",
+  subtitle: "Simpósio Internacional de Assistência ao Parto, Salvador/BA",
+  participants: 1211,
+  adoptionRate: 58,
+  engagementRate: 70,
+  audioHours: 64,
+  livebooks: 83,
 }
 
 const whatsIncluded = [
@@ -93,7 +112,7 @@ const howItWorks = [
   },
 ]
 
-function ProofCard({ data }: { data: typeof ENEON_PROOF | typeof RIW_PROOF }) {
+function ProofCard({ data }: { data: typeof ENEON_PROOF | typeof RIW_PROOF | typeof SIAPARTO_PROOF }) {
   return (
     <Card className="h-full">
       <CardContent className="p-6">
@@ -124,6 +143,18 @@ function ProofCard({ data }: { data: typeof ENEON_PROOF | typeof RIW_PROOF }) {
     </Card>
   )
 }
+
+// Fundo transparente em todas. RIW, SIAPARTO e ENEON têm texto escuro/colorido
+// pensado para superfície clara; LAMEC e What's Next já trazem o próprio fundo
+// de marca dentro da imagem (não é cartão adicionado aqui).
+const eventsShowcase = [
+  { name: "Rio Innovation Week", logo: logoRiw },
+  { name: "LAMEC 2026", logo: logoLamec },
+  { name: "What's Next · MCI no HSM+", logo: logoWhatsNext },
+  { name: "SIAPARTO 2025", logo: logoSiaparto2025 },
+  { name: "SIAPARTO 2026", logo: logoSiaparto2026 },
+  { name: "IX ENEON (ABENFO-RJ)", logo: logoEneon },
+]
 
 const faqItems = [
   {
@@ -196,7 +227,7 @@ export default function QueroNoMeuEventoPage() {
   }
 
   return (
-    <div className="min-h-screen bg-bg text-text">
+    <div className="min-h-screen bg-bg text-text" style={FUNDO_PORTFOLIO}>
       <PublicHeader />
 
       <main className="px-4 sm:px-8 md:px-14 lg:px-16">
@@ -241,6 +272,30 @@ export default function QueroNoMeuEventoPage() {
           </div>
         </section>
 
+        {/* Eventos que já tiveram o ScribIA */}
+        <section className="py-12 md:py-16 bg-white">
+          <div className="text-center mb-8 px-4">
+            <h2 className="text-2xl md:text-3xl font-bold text-neutral-900">Eventos que já tiveram o ScribIA</h2>
+          </div>
+
+          <div
+            className="relative overflow-hidden"
+            style={{ maskImage: "linear-gradient(to right, transparent, black 8%, black 92%, transparent)" }}
+          >
+            <div className="flex w-max animate-marquee-left">
+              {[...eventsShowcase, ...eventsShowcase].map((event, idx) => (
+                <div
+                  key={`${event.name}-${idx}`}
+                  className="flex items-center justify-center h-20 md:h-24 w-[190px] md:w-[220px] shrink-0 mx-4"
+                  title={event.name}
+                >
+                  <img src={event.logo} alt={event.name} className="max-h-full max-w-full object-contain" />
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
         {/* Prova */}
         <section className="py-16 bg-muted/30">
           <div className="container mx-auto px-4">
@@ -250,28 +305,12 @@ export default function QueroNoMeuEventoPage() {
 
             <motion.div variants={containerVariants} initial="hidden" whileInView="visible" viewport={{ once: true }} className="grid md:grid-cols-2 gap-6 max-w-4xl mx-auto mb-6">
               <motion.div variants={itemVariants}>
-                <ProofCard data={ENEON_PROOF} />
+                <ProofCard data={SIAPARTO_PROOF} />
               </motion.div>
               <motion.div variants={itemVariants}>
                 <ProofCard data={RIW_PROOF} />
               </motion.div>
             </motion.div>
-
-            <motion.div variants={itemVariants} initial="hidden" whileInView="visible" viewport={{ once: true }} className="max-w-4xl mx-auto">
-              <Card>
-                <CardContent className="p-6">
-                  <h3 className="text-xl font-bold mb-1">SIAPARTO: de 2025 para 2026</h3>
-                  <p className="text-muted-foreground">
-                    980 participantes em 2025 e contrato renovado para 2026.
-                  </p>
-                  {/* TODO(confirmar): depoimento da organização do SIAPARTO pendente de autorização e
-                      vídeo/frase aprovada (plano de mudanças do site, 09/11/2026, seção 4). */}
-                </CardContent>
-              </Card>
-            </motion.div>
-            {/* TODO(confirmar): bloco de prova do SIAPARTO 2026 fica sem renderizar até Sabrina enviar
-                os números (plano de mudanças do site, 09/11/2026, seção 4) — por isso não há um
-                componente aqui ainda: não há dados reais para mostrar. */}
           </div>
         </section>
 
