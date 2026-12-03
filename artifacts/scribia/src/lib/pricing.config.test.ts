@@ -1,74 +1,64 @@
 import { describe, expect, it } from "vitest";
 import {
   calculatePaymentSchedule,
+  getPackagePrice,
   getPilotConversionDeadline,
   getPilotConversionDue,
-  getPricingTier,
   getTeamAudioCaptureCost,
   getUpsellBreakeven,
   getUpsellMinimum,
-  isNegotiable,
   isPilotAudioCaptureIncluded,
+  MIN_PACKAGE_PRICE,
   PILOT,
+  PRICE_PER_PARTICIPANT,
   PROPOSAL_RESPONSE_HOURS,
   RENEWAL,
   UPSELL,
 } from "./pricing.config";
 
-describe("faixas do pacote por evento", () => {
-  it("até 100 participantes custa R$ 2.500,00", () => {
-    expect(getPricingTier(100).price).toBe(2500);
-    expect(getPricingTier(1).price).toBe(2500);
+describe("pacote por evento: R$25 por participante, sem faixas, sem teto", () => {
+  it("usa R$25,00 por participante e piso de R$500,00", () => {
+    expect(PRICE_PER_PARTICIPANT).toBe(25);
+    expect(MIN_PACKAGE_PRICE).toBe(500);
   });
 
-  it("101 a 250 participantes custa R$ 6.500,00", () => {
-    expect(getPricingTier(101).price).toBe(6500);
-    expect(getPricingTier(250).price).toBe(6500);
+  it("eventos pequenos pagam o piso de R$500,00", () => {
+    expect(getPackagePrice(1)).toBe(500);
+    expect(getPackagePrice(20)).toBe(500); // 20 × 25 = 500, ainda no piso
   });
 
-  it("251 a 500 participantes custa R$ 11.000,00", () => {
-    expect(getPricingTier(251).price).toBe(11000);
-    expect(getPricingTier(500).price).toBe(11000);
+  it("acima do piso, é sempre participantes × R$25,00", () => {
+    expect(getPackagePrice(21)).toBe(525);
+    expect(getPackagePrice(100)).toBe(2500);
+    expect(getPackagePrice(500)).toBe(12500);
+    expect(getPackagePrice(1000)).toBe(25000);
   });
 
-  it("501 a 1.000 participantes custa R$ 20.000,00", () => {
-    expect(getPricingTier(501).price).toBe(20000);
-    expect(getPricingTier(1000).price).toBe(20000);
-  });
-
-  it("acima de 1.000 participantes é a negociar", () => {
-    expect(getPricingTier(1001).price).toBeNull();
-    expect(isNegotiable(1001)).toBe(true);
-    expect(isNegotiable(1000)).toBe(false);
+  it("não existe teto nem faixa negociada em nenhum porte", () => {
+    expect(getPackagePrice(1001)).toBe(25025);
+    expect(getPackagePrice(10000)).toBe(250000);
   });
 });
 
 describe("upsell no ingresso", () => {
-  it("5 salas e 100 participantes: mínimo limitado ao pacote da faixa (R$ 2.500,00, não R$ 5.000,00)", () => {
+  it("5 salas e 100 participantes: mínimo limitado ao pacote real (R$ 2.500,00, não R$ 5.000,00)", () => {
     expect(getUpsellMinimum(5, 100)).toBe(2500);
   });
 
-  it("3 salas e 400 participantes: mínimo de R$ 3.000,00 e equilíbrio com o pacote em 440 ingressos", () => {
+  it("3 salas e 400 participantes: mínimo de R$ 3.000,00 (abaixo do pacote de R$10.000,00) e equilíbrio em 334 ingressos", () => {
     expect(getUpsellMinimum(3, 400)).toBe(3000);
-    expect(getUpsellBreakeven(400)).toBe(440);
+    expect(getUpsellBreakeven(400)).toBe(334); // 10.000 / 30 = 333,33 → arredonda para cima
   });
 
-  it("pontos de equilíbrio batem com a tabela do plano (R$2.500=100, R$6.500=260, R$11.000=440, R$20.000=800)", () => {
-    expect(getUpsellBreakeven(100)).toBe(100);
-    expect(getUpsellBreakeven(250)).toBe(260);
-    expect(getUpsellBreakeven(500)).toBe(440);
-    expect(getUpsellBreakeven(1000)).toBe(800);
+  it("ponto de equilíbrio é o pacote dividido por R$30,00, arredondado para cima", () => {
+    expect(getUpsellBreakeven(100)).toBe(84); // 2.500 / 30 = 83,33 → 84
+    expect(getUpsellBreakeven(1000)).toBe(834); // 25.000 / 30 = 833,33 → 834
+    expect(getUpsellBreakeven(10000)).toBe(8334); // 250.000 / 30 = 8.333,33 → 8334
   });
 
-  it("sem teto no valor variável acima do ponto de equilíbrio (não limitado por este helper)", () => {
-    // getUpsellBreakeven só informa o ponto de equilíbrio; o valor total acima dele pode superar o pacote
-    // livremente — não há cálculo de teto aqui porque o plano define que não existe teto.
-    expect(getUpsellBreakeven(100)).toBeLessThan(10000);
-  });
-
-  it("faixa acima de 1.000 participantes (a negociar) não limita o mínimo por sala", () => {
-    expect(getUpsellMinimum(5, 1500)).toBe(5000);
-    expect(getUpsellBreakeven(1500)).toBeNull();
+  it("mínimo por sala nunca passa do pacote real, mesmo em eventos grandes", () => {
+    expect(getUpsellMinimum(5, 1500)).toBe(5000); // 5 × 1000 = 5000, abaixo do pacote de R$37.500
+    expect(getUpsellMinimum(50, 1500)).toBe(37500); // 50 × 1000 = 50000, travado no pacote de R$37.500
   });
 });
 
@@ -94,11 +84,11 @@ describe("piloto", () => {
 
   it("é abatido integralmente do pacote ao converter para o evento completo", () => {
     expect(getPilotConversionDue(100)).toBe(2500 - 1000);
-    expect(getPilotConversionDue(400)).toBe(11000 - 1000);
+    expect(getPilotConversionDue(400)).toBe(10000 - 1000); // 400 × 25 = 10.000
   });
 
-  it("conversão acima de 1.000 participantes não tem valor de pacote fixo para abater", () => {
-    expect(() => getPilotConversionDue(1500)).toThrow();
+  it("conversão funciona em qualquer porte, sem exceção acima de 1.000 participantes", () => {
+    expect(getPilotConversionDue(1500)).toBe(1500 * 25 - 1000);
   });
 
   it("captação de áudio inclusa apenas em RJ e SP", () => {

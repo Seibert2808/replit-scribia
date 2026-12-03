@@ -11,11 +11,12 @@ import {
   UPSELL,
   calculatePaymentSchedule,
   formatPriceBRL,
-  getPricingTier,
+  getPackagePrice,
   getTeamAudioCaptureCost,
   getUpsellBreakeven,
   getUpsellMinimum,
-  isNegotiable,
+  MIN_PACKAGE_PRICE,
+  PRICE_PER_PARTICIPANT,
 } from "@/lib/pricing.config"
 
 type CaptureTeam = "event" | "scribia"
@@ -83,17 +84,15 @@ export function PricingSimulator({ onRequestProposal }: PricingSimulatorProps) {
     }
 
     if (pricingModel === "organizer") {
-      const tier = getPricingTier(participantsN)
-      const negotiable = isNegotiable(participantsN)
+      const packagePrice = getPackagePrice(participantsN)
       const eventDateObj = eventDate ? new Date(`${eventDate}T00:00:00`) : null
-      const schedule = !negotiable && eventDateObj ? calculatePaymentSchedule(eventDateObj, tier.price as number) : null
-      const total = negotiable ? null : (tier.price as number) + teamCaptureCost
+      const schedule = eventDateObj ? calculatePaymentSchedule(eventDateObj, packagePrice) : null
+      const total = packagePrice + teamCaptureCost
 
       return {
         empty: false as const,
         pricingModel: "organizer" as const,
-        tier,
-        negotiable,
+        packagePrice,
         schedule,
         total,
         teamCaptureCost,
@@ -266,16 +265,13 @@ export function PricingSimulator({ onRequestProposal }: PricingSimulatorProps) {
                 ) : result.pricingModel === "organizer" ? (
                   <>
                     <h3 className="font-semibold mb-3">Pacote por evento</h3>
-                    {result.negotiable ? (
-                      <p className="text-2xl font-bold mb-2">A negociar</p>
-                    ) : (
-                      <p className="text-2xl font-bold mb-2">{formatPriceBRL(result.total as number)}</p>
-                    )}
+                    <p className="text-2xl font-bold mb-2">{formatPriceBRL(result.total)}</p>
 
                     <div className="text-sm text-muted-foreground space-y-1 mt-3">
-                      {!result.negotiable && (
-                        <p>Faixa: {result.tier.label} participantes ({formatPriceBRL(result.tier.price as number)}).</p>
-                      )}
+                      <p>
+                        {formatPriceBRL(PRICE_PER_PARTICIPANT)} por participante (mínimo de{" "}
+                        {formatPriceBRL(MIN_PACKAGE_PRICE)} por evento).
+                      </p>
                       {captureTeam === "event" ? (
                         <p>Captação de áudio pela sua equipe, sem custo adicional. Treinamento online incluso.</p>
                       ) : (
@@ -284,7 +280,7 @@ export function PricingSimulator({ onRequestProposal }: PricingSimulatorProps) {
                           {" "}(sem transporte; varia conforme a cidade do evento).
                         </p>
                       )}
-                      {!result.negotiable && result.schedule && (
+                      {result.schedule && (
                         <>
                           <p>30% na assinatura: {formatPriceBRL(result.schedule.signingAmount)}</p>
                           <p>
@@ -296,7 +292,7 @@ export function PricingSimulator({ onRequestProposal }: PricingSimulatorProps) {
                           </p>
                         </>
                       )}
-                      {!result.negotiable && !eventDate && (
+                      {!eventDate && (
                         <p>Informe a data prevista do evento para calcular os prazos de pagamento.</p>
                       )}
                     </div>
@@ -312,9 +308,7 @@ export function PricingSimulator({ onRequestProposal }: PricingSimulatorProps) {
                         com o adicional forem vendidos, o valor arrecadado é abatido dela.
                       </p>
                       <p>R$ {UPSELL.perTicket.toFixed(2).replace(".", ",")} por ingresso com o adicional.</p>
-                      {result.upsellBreakeven !== null && (
-                        <p>Equilibra com o pacote em {result.upsellBreakeven} ingressos vendidos com o adicional.</p>
-                      )}
+                      <p>Equilibra com o pacote em {result.upsellBreakeven} ingressos vendidos com o adicional.</p>
                       <p>Você define o preço cobrado do participante.</p>
                       <p>Cobrado após o evento, com a contagem final.</p>
                       {captureTeam === "event" ? (

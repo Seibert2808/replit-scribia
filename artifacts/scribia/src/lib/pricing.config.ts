@@ -2,32 +2,27 @@
  * Fonte única de valores comerciais do ScribIA (pacote por evento, upsell, piloto, pagamento e renovação).
  * Todas as páginas e o simulador de preço devem ler deste arquivo — nenhum valor monetário direto em componentes.
  * Decisões fechadas em 09/11/2026 (responsável: Sabrina Lins Seibert).
+ *
+ * ATUALIZAÇÃO EM 03/12/2026: o sistema de faixas fixas (até 100 / 101-250 / 251-500 / 501-1.000 /
+ * acima de 1.000 "a negociar") foi eliminado. O pacote por evento agora é só R$25,00 por participante,
+ * com piso de R$500,00, sem teto e sem faixa negociada em nenhum porte — decisão da Sabrina.
  */
 
-export const PRICING_EFFECTIVE_DATE = "2026-11-09";
+export const PRICING_EFFECTIVE_DATE = "2026-12-03";
 
 /** Reajustes de valor exigem aviso prévio de 30 dias e não afetam negociações já em curso. */
 export const PRICE_UPDATE_NOTICE_DAYS = 30;
 
-export interface PricingTier {
-  label: string;
-  minParticipants: number;
-  maxParticipants: number | null;
-  /** Valor do pacote em reais. null = acima de 1.000 participantes, "a negociar". */
-  price: number | null;
+/** Preço do pacote por evento: R$25,00 por participante, sem faixas e sem teto. */
+export const PRICE_PER_PARTICIPANT = 25;
+
+/** Piso do pacote por evento, para não cobrar menos que isso nem de eventos minúsculos. */
+export const MIN_PACKAGE_PRICE = 500;
+
+/** Preço real do pacote para N participantes: participantes × PRICE_PER_PARTICIPANT, com piso em MIN_PACKAGE_PRICE. */
+export function getPackagePrice(participants: number): number {
+  return Math.max(participants * PRICE_PER_PARTICIPANT, MIN_PACKAGE_PRICE);
 }
-
-export const PRICING_TIERS: PricingTier[] = [
-  { label: "Até 100", minParticipants: 1, maxParticipants: 100, price: 2500 },
-  { label: "101 a 250", minParticipants: 101, maxParticipants: 250, price: 6500 },
-  { label: "251 a 500", minParticipants: 251, maxParticipants: 500, price: 11000 },
-  { label: "501 a 1.000", minParticipants: 501, maxParticipants: 1000, price: 20000 },
-  { label: "Acima de 1.000", minParticipants: 1001, maxParticipants: null, price: null },
-];
-
-// TODO(confirmar): ainda existe um degrau no início da faixa de 251 participantes (cerca de R$26,00 por
-// participante no teto da faixa anterior, contra cerca de R$44,00 por participante no início desta faixa).
-// Revisão pendente (plano de mudanças do site, 09/11/2026, seção 2.1).
 
 export const PAYMENT_SCHEDULE = {
   signingPercent: 30,
@@ -62,7 +57,7 @@ export function getTeamAudioCaptureCost(rooms: number, days: number): number {
 }
 
 export const UPSELL = {
-  perTicket: 25,
+  perTicket: 30,
   minPerRoom: 1000,
   /** Cobrado do organizador após o evento, com a contagem final de ingressos (decisão de 10/11/2026). */
   billedAfterEvent: true,
@@ -91,44 +86,18 @@ export const RENEWAL = {
 /** Prazo de resposta depois que o organizador pede proposta pelo simulador (decisão de 10/11/2026). */
 export const PROPOSAL_RESPONSE_HOURS = 24;
 
-/** Retorna a faixa de preço (pacote por evento) correspondente ao número de participantes. */
-export function getPricingTier(participants: number): PricingTier {
-  const tier = PRICING_TIERS.find(
-    (t) =>
-      participants >= t.minParticipants &&
-      (t.maxParticipants === null || participants <= t.maxParticipants),
-  );
-  if (!tier) {
-    throw new Error(`Nenhuma faixa de preço encontrada para ${participants} participantes`);
-  }
-  return tier;
-}
-
-/** true quando a faixa exige proposta negociada (acima de 1.000 participantes). */
-export function isNegotiable(participants: number): boolean {
-  return getPricingTier(participants).price === null;
+/** Valor mínimo do upsell por sala, limitado ao valor do pacote real do evento. */
+export function getUpsellMinimum(rooms: number, participants: number): number {
+  const rawMinimum = rooms * UPSELL.minPerRoom;
+  return Math.min(rawMinimum, getPackagePrice(participants));
 }
 
 /**
- * Valor mínimo do upsell por sala, limitado ao valor do pacote da faixa do evento.
- * Faixas "a negociar" (acima de 1.000 participantes) não têm valor de pacote para limitar o mínimo.
+ * Número de ingressos pagos (com o adicional) que faz o upsell igualar o pacote do evento.
+ * Arredondado para cima: não existe venda de ingresso fracionado.
  */
-export function getUpsellMinimum(rooms: number, participants: number): number {
-  const rawMinimum = rooms * UPSELL.minPerRoom;
-  const tier = getPricingTier(participants);
-  if (tier.price === null) {
-    return rawMinimum;
-  }
-  return Math.min(rawMinimum, tier.price);
-}
-
-/** Número de ingressos pagos (com o adicional) que faz o upsell igualar o pacote da faixa. */
-export function getUpsellBreakeven(participants: number): number | null {
-  const tier = getPricingTier(participants);
-  if (tier.price === null) {
-    return null;
-  }
-  return tier.price / UPSELL.perTicket;
+export function getUpsellBreakeven(participants: number): number {
+  return Math.ceil(getPackagePrice(participants) / UPSELL.perTicket);
 }
 
 export interface PaymentSchedule {
@@ -154,15 +123,9 @@ export function calculatePaymentSchedule(eventDate: Date, packagePrice: number):
   };
 }
 
-/** Valor a pagar ao converter o piloto em pacote completo (pacote da faixa menos o piloto já pago). */
+/** Valor a pagar ao converter o piloto em pacote completo (pacote real menos o piloto já pago). */
 export function getPilotConversionDue(participants: number): number {
-  const tier = getPricingTier(participants);
-  if (tier.price === null) {
-    throw new Error(
-      "Conversão de piloto para pacote acima de 1.000 participantes depende de proposta negociada",
-    );
-  }
-  return tier.price - PILOT.price;
+  return getPackagePrice(participants) - PILOT.price;
 }
 
 /** true quando a UF do piloto tem captação de áudio inclusa (RJ ou SP). */
