@@ -1,0 +1,33 @@
+# ScribIA
+
+> O ScribIA transforma o áudio das palestras de um evento em livebooks, playbooks, cards para redes sociais e dashboards por perfil (organizador, palestrante, patrocinador, participante), preservando o conhecimento que o evento geraria só naquele dia.
+
+O ScribIA é um produto da S2 Soluções, para eventos científicos, corporativos e educativos. O fluxo: a palestra é captada (pelo app ScribIA Capture ou por upload), a IA processa o áudio e os materiais ficam disponíveis no portal, cada público vendo o que é relevante para ele.
+
+## Para quem é
+
+- Organizador de eventos: memória institucional do evento, sem depender de equipe própria de produção de conteúdo.
+- Palestrante: vitrine pública do próprio trabalho e materiais prontos para redes sociais, gerados a partir da palestra que já deu.
+- Patrocinador: exposição da marca prolongada além da data do evento.
+- Participante: acesso ao conteúdo das palestras, mesmo das que não conseguiu assistir ao vivo.
+
+## Resultados em eventos reais
+
+- IX ENEON, 312 participantes: 56% acessaram o conteúdo gerado, 72% de engajamento entre quem acessou, mais de 13 horas de áudio processadas, 21 livebooks gerados.
+- SIAPARTO 2026: mais de 1.200 inscritos na plataforma, 66% de engajamento do público.
+
+## Páginas
+
+- [Sobre](https://scribia.com.br/sobre): o que é o ScribIA e como funciona.
+- [Quero no meu evento](https://scribia.com.br/quero-no-meu-evento): para organizadores, com simulador de valores.
+- [Palestrantes](https://scribia.com.br/palestrantes): como funciona para quem palestra.
+- [Participantes](https://scribia.com.br/participantes): como funciona para quem participa de um evento.
+- [Patrocinadores](https://scribia.com.br/patrocinadores): exposição de marca nos materiais do evento.
+- [Eventos](https://scribia.com.br/eventos): lista pública de eventos no ScribIA.
+- [Parceiros](https://scribia.com.br/parceiros): organizadores parceiros do ScribIA.
+
+## Contato
+
+- E-mail: contato@scribia.com.br
+- WhatsApp: +55 21 99747-8748
+- Site: https://scribia.com.br
