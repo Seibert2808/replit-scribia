@@ -254,7 +254,7 @@ export default function PalestrantesLandingPage() {
         <section className="border-b border-border">
           <div className="mx-auto max-w-5xl px-4 sm:px-8 py-16">
             <h2 className="text-center text-2xl font-extrabold md:text-3xl">
-              O evento acaba. E o que vem depois?
+              O evento acaba, você desce do palco e o que vem depois?
             </h2>
 
             <motion.div
