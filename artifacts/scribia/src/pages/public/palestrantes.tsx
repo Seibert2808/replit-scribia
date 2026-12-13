@@ -42,6 +42,12 @@ import {
  * por R$ 1.200. Saiu tambem a claim de "reengaja por 12 meses": o prazo
  * de reengajamento fica so no contrato por decisao dela, a pagina so diz
  * que reengaja. Ver reference_scribia_precos na memoria.
+ *
+ * 🔄 13/12/2026: o H1 virou pergunta ("efeito UAU"), a pedido dela, pra ser
+ * a primeira coisa que aparece na pagina. O titulo antigo ("Seu
+ * conhecimento continua em acao mesmo depois que voce desce do palco.")
+ * desceu pro array `perguntas`, por escolha explicita dela (nao pra virar
+ * subtitulo do hero).
  */
 
 const perguntas = [
@@ -49,6 +55,7 @@ const perguntas = [
   "O que sobrou da sua fala, além das fotos e do crachá?",
   "Quantas pessoas da plateia você consegue nomear hoje?",
   "Como provar, numa proposta, o que você entregou no palco?",
+  "Seu conhecimento continua em ação mesmo depois que você desce do palco.",
 ]
 
 const entregas = [
@@ -177,16 +184,22 @@ export default function PalestrantesLandingPage() {
                 </span>
 
                 <h1 className="mt-5 text-3xl font-extrabold leading-[1.15] md:text-[2.7rem]">
+                  Você palestrante sabe como causar um{" "}
                   <span
                     className="bg-clip-text text-transparent"
                     style={{ backgroundImage: GRADIENTE_MARCA_CLARO }}
                   >
-                    Seu conhecimento continua em ação
+                    "efeito UAU"
                   </span>{" "}
-                  mesmo depois que você desce do palco.
+                  na sua plateia?
                 </h1>
 
-                <p className="mt-5 max-w-xl text-base leading-relaxed text-muted-foreground">
+                <p className="mt-5 max-w-xl text-base font-semibold leading-relaxed text-foreground">
+                  Com o ScribIA você não será mais um no palco, e seus ouvintes se tornarão seus
+                  leads de verdade.
+                </p>
+
+                <p className="mt-3 max-w-xl text-base leading-relaxed text-muted-foreground">
                   O ScribIA é a memória do evento. A sua fala vira livebook, resumo e cards que
                   ficam com quem assistiu, e cada pessoa que entra pelo seu QR Code vira um lead
                   seu, com nome, contato e o que ela usou e achou de você.
