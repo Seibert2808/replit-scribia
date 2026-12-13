@@ -35,6 +35,13 @@ import {
  *    fala", o que nunca foi verdade. Quem grava e a organizacao, ou o
  *    proprio palestrante em app.scribia.io/enviar-audio.
  * 4. "Livebook" em maiuscula virou "livebook": e substantivo comum.
+ *
+ * ⚠️ ATUALIZADA EM 13/12/2026: saiu o modelo de parte fixa + valor por
+ * lead em faixas marginais (R$ 100 + R$ 6,00/5,80/5,50), e entrou valor
+ * fixo unico por palestra de ate 4h (R$ 150) mais pacote de 10 palestras
+ * por R$ 1.200. Saiu tambem a claim de "reengaja por 12 meses": o prazo
+ * de reengajamento fica so no contrato por decisao dela, a pagina so diz
+ * que reengaja. Ver reference_scribia_precos na memoria.
  */
 
 const perguntas = [
@@ -106,25 +113,8 @@ const passos = [
   },
 ]
 
-const faixas = [
-  { quando: "Os primeiros 100 leads", valor: "R$ 6,00" },
-  { quando: "Do 101º ao 500º lead", valor: "R$ 5,80" },
-  { quando: "Do 501º em diante", valor: "R$ 5,50" },
-]
-
-// Exemplos no tamanho dos eventos que existem de verdade. A peca
-// comercial traz um exemplo de 600 leads, que da R$ 3.570 e esta uma
-// ordem de grandeza acima da realidade medida: a palestra com mais
-// acessos que ja existiu teve 71. Numero que o palestrante nao reconhece
-// quebra a confianca no resto da pagina.
-const exemplos = [
-  { leads: "30 leads", conta: "R$ 100 + 30 × R$ 6,00", total: "R$ 280" },
-  { leads: "70 leads", conta: "R$ 100 + 70 × R$ 6,00", total: "R$ 520" },
-  { leads: "150 leads", conta: "R$ 100 + 100 × R$ 6,00 + 50 × R$ 5,80", total: "R$ 990" },
-]
-
 /**
- * Pagamento da parte FIXA, direto por link do Stripe.
+ * Pagamento, direto por link do Stripe.
  *
  * 27/10/2026: ate aqui o botao so abria o WhatsApp dela, porque nao
  * havia link publico pronto. Trocado em 09/11/2026 pelos dois links
@@ -135,6 +125,11 @@ const exemplos = [
  *    2. Os links NAO TEM vencimento configurado no Stripe. CONFIRMADO.
  * Se um dos dois mudar no futuro, os botoes abaixo quebram em silencio
  * numa pagina publica — conferir de novo antes de trocar os links.
+ *
+ * 🔄 13/12/2026: modelo de preco mudou (R$ 150 por palestra ate 4h, pacote
+ * de 10 por R$ 1.200 — ver reference_scribia_precos na memoria). Ela editou
+ * o preco destes mesmos dois links direto no painel do Stripe (conta que
+ * loga pelo Gmail, CNPJ S2 Solucoes I.S. confirmado), as URLs nao mudaram.
  */
 const STRIPE_LINK_AVULSA = "https://buy.stripe.com/9B6aEX3J01nc7X302697G02"
 const STRIPE_LINK_PACOTE = "https://buy.stripe.com/4gM9ATdjA3vk9177uy97G01"
@@ -374,11 +369,10 @@ export default function PalestrantesLandingPage() {
             </div>
 
             <div className="mx-auto mt-8 max-w-3xl rounded-2xl border border-border bg-card p-6 text-center">
-              <h3 className="text-base font-bold">A temperatura muda ao longo do ano</h3>
+              <h3 className="text-base font-bold">A temperatura muda com o tempo</h3>
               <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                O ScribIA reengaja os seus leads por <strong className="text-foreground">12 meses</strong>{" "}
-                depois da palestra. Quem entrou frio volta a receber o seu conteúdo e pode esquentar
-                meses depois, sem você precisar fazer nada.
+                O ScribIA reengaja o seu público depois da palestra. Quem entrou frio volta a
+                receber o seu conteúdo e pode esquentar depois, sem você precisar fazer nada.
               </p>
             </div>
 
@@ -396,71 +390,50 @@ export default function PalestrantesLandingPage() {
               Quanto custa o investimento
             </h2>
             <p className="mx-auto mt-4 max-w-2xl text-center text-[15px] leading-relaxed text-muted-foreground">
-              Uma parte fixa por palestra e um valor por lead captado.
+              Um valor fixo por palestra, sem cobrança por lead.
             </p>
 
-            <div className="mt-10 grid gap-5 md:grid-cols-[1fr_1.1fr]">
-              <div className="flex flex-col gap-4 md:self-start">
-                <div
-                  className="rounded-2xl p-7 text-white"
-                  style={{ backgroundImage: GRADIENTE_MARCA }}
-                >
-                  <p className="text-sm font-semibold uppercase tracking-wide text-white/80">
-                    Por palestra avulsa
-                  </p>
-                  <p className="mt-2 text-4xl font-extrabold">R$ 100</p>
-                  <p className="mt-3 text-sm leading-relaxed text-white/90">
-                    Você ganha perfil de palestrante e página de captura.
-                  </p>
-                </div>
-
-                <div className="rounded-2xl border border-border bg-card p-7">
-                  <p className="text-sm font-semibold uppercase tracking-wide text-muted-foreground">
-                    Pacote de 10 palestras
-                  </p>
-                  <p className="mt-2 text-4xl font-extrabold text-primary">R$ 900</p>
-                  <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-                    Válido por 1 ano. Os leads de cada palestra do pacote contam na mesma
-                    tabela progressiva ao lado.
-                  </p>
-                </div>
+            <div className="mt-10 grid gap-5 sm:grid-cols-2">
+              <div
+                className="rounded-2xl p-7 text-white"
+                style={{ backgroundImage: GRADIENTE_MARCA }}
+              >
+                <p className="text-sm font-semibold uppercase tracking-wide text-white/80">
+                  Por palestra, até 4h
+                </p>
+                <p className="mt-2 text-4xl font-extrabold">R$ 150</p>
+                <p className="mt-3 text-sm leading-relaxed text-white/90">
+                  Você ganha perfil de palestrante e página de captura.
+                </p>
               </div>
 
               <div className="rounded-2xl border border-border bg-card p-7">
                 <p className="text-sm font-semibold uppercase tracking-wide text-muted-foreground">
-                  Mais, por lead captado
+                  Pacote de 10 palestras
                 </p>
-                <ul className="mt-4 space-y-3">
-                  {faixas.map((faixa) => (
-                    <li
-                      key={faixa.quando}
-                      className="flex items-baseline justify-between gap-4 border-b border-border pb-3 last:border-0 last:pb-0"
-                    >
-                      <span className="text-sm text-muted-foreground">{faixa.quando}</span>
-                      <span className="text-base font-bold text-primary">{faixa.valor}</span>
-                    </li>
-                  ))}
-                </ul>
-                <p className="mt-4 text-xs leading-relaxed text-muted-foreground">
-                  As faixas são marginais: os primeiros 100 leads saem a R$ 6,00 mesmo que você
-                  passe de 500.
+                <p className="mt-2 text-4xl font-extrabold text-primary">R$ 1.200</p>
+                <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+                  R$ 120 cada, para quem fechar 10 palestras.
                 </p>
               </div>
             </div>
 
             <div className="mt-6 rounded-2xl border border-border bg-card p-7">
               <p className="text-sm font-semibold uppercase tracking-wide text-muted-foreground">
-                Na prática
+                O que vem incluso, sem custo
               </p>
-              <div className="mt-4 grid gap-4 sm:grid-cols-3">
-                {exemplos.map((exemplo) => (
-                  <div key={exemplo.leads} className="rounded-xl border border-border p-5">
-                    <p className="text-sm font-bold">{exemplo.leads}</p>
-                    <p className="mt-1 text-xs text-muted-foreground">{exemplo.conta}</p>
-                    <p className="mt-3 text-2xl font-extrabold text-primary">{exemplo.total}</p>
-                  </div>
+              <ul className="mt-4 space-y-3">
+                {[
+                  "Material automático para o público, gerado a partir da própria palestra.",
+                  "Material pronto para as suas redes sociais.",
+                  "Leads qualificados, com reengajamento do público.",
+                ].map((linha) => (
+                  <li key={linha} className="flex items-start gap-2.5 text-sm text-muted-foreground">
+                    <Check className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
+                    {linha}
+                  </li>
                 ))}
-              </div>
+              </ul>
             </div>
 
             <div className="mt-6 flex flex-col items-center gap-3">
@@ -500,16 +473,14 @@ export default function PalestrantesLandingPage() {
                 </a>
               </div>
               <p className="text-xs text-muted-foreground">
-                O pagamento aqui é da parte fixa. Os leads são faturados depois do evento, com a
-                contagem fechada.
+                Valor fixo por palestra, sem cobrança por lead.
               </p>
             </div>
 
             <ul className="mx-auto mt-7 max-w-2xl space-y-2.5">
               {[
-                "Você só paga pelos leads que a sua palestra trouxer.",
+                "Você paga um valor fixo por palestra, sem surpresa depois do evento.",
                 "O material fica disponível para quem entrou, e continua rendendo depois do evento.",
-                "A conta fecha depois do evento, com a contagem na mão.",
               ].map((linha) => (
                 <li key={linha} className="flex items-start gap-2.5 text-sm text-muted-foreground">
                   <Check className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
@@ -518,18 +489,8 @@ export default function PalestrantesLandingPage() {
               ))}
             </ul>
 
-            {/* TODO(confirmar): "5 a 7 vezes maior" e "se paga em 10 a 15 leads quentes" são frases sem
-                fonte (plano de mudanças do site, 09/11/2026, seção 7/10.3). Remover ou fundamentar
-                pendente de decisão da Sabrina — mantido aqui só com a grafia corrigida. */}
-            <div className="mx-auto mt-5 max-w-2xl rounded-xl border border-primary/30 bg-primary/5 p-4 text-center">
-              <p className="text-sm leading-relaxed text-foreground">
-                Um lead capturado ao vivo em palco tem taxa de conversão ~5 a 7 vezes maior que um
-                lead frio. Com R$ 6,00 por lead, você se paga em 10 a 15 leads quentes.
-              </p>
-            </div>
-
             <p className="mt-7 text-center text-xs text-muted-foreground">
-              Valores vigentes em outubro de 2026.
+              Valores vigentes em dezembro de 2026.
             </p>
           </div>
         </section>
