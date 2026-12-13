@@ -207,7 +207,7 @@ export default function PalestrantesLandingPage() {
 
                 <div className="mt-8 flex flex-wrap gap-3">
                   <a href="#planos">
-                    <Button size="lg" className="group px-7 py-5 text-base font-semibold">
+                    <Button size="lg" className="group px-7 py-5 text-base font-semibold uppercase tracking-wide">
                       <span className="flex items-center gap-2">
                         Ver os planos
                         <ChevronRight className="h-5 w-5 transition-transform group-hover:translate-x-1" />
@@ -218,7 +218,7 @@ export default function PalestrantesLandingPage() {
                     size="lg"
                     variant="outline"
                     onClick={abrirWizard}
-                    className="px-7 py-5 text-base font-semibold"
+                    className="px-7 py-5 text-base font-semibold uppercase tracking-wide"
                   >
                     Falar com o ScribIA
                   </Button>
@@ -322,7 +322,11 @@ export default function PalestrantesLandingPage() {
         <section className="border-b border-border">
           <div className="mx-auto max-w-4xl px-4 sm:px-8 py-10 text-center">
             <a href="#planos">
-              <Button size="lg" className="group px-8 py-6 text-base font-semibold">
+              <Button
+                size="lg"
+                className="group px-10 py-7 text-lg font-bold uppercase tracking-wide text-white shadow-xl transition-transform hover:scale-105"
+                style={{ backgroundImage: GRADIENTE_MARCA }}
+              >
                 <span className="flex items-center gap-2">
                   Quero ter o ScribIA
                   <ChevronRight className="h-5 w-5 transition-transform group-hover:translate-x-1" />
@@ -477,7 +481,7 @@ export default function PalestrantesLandingPage() {
                 >
                   <Button
                     size="lg"
-                    className="group w-full bg-[#1B1930] px-8 py-6 text-base font-semibold text-white sm:w-auto"
+                    className="group w-full bg-[#1B1930] px-8 py-6 text-base font-semibold uppercase tracking-wide text-white sm:w-auto"
                   >
                     <span className="flex items-center gap-2">
                       Contratar Palestra Avulsa
@@ -494,7 +498,7 @@ export default function PalestrantesLandingPage() {
                 >
                   <Button
                     size="lg"
-                    className="group w-full scale-105 bg-[#1B1930] px-8 py-6 text-base font-semibold text-white shadow-lg ring-2 ring-primary sm:w-auto"
+                    className="group w-full scale-105 bg-[#1B1930] px-8 py-6 text-base font-semibold uppercase tracking-wide text-white shadow-lg ring-2 ring-primary sm:w-auto"
                   >
                     <span className="flex items-center gap-2">
                       Contratar Pacote (10 Palestras)
@@ -546,7 +550,7 @@ export default function PalestrantesLandingPage() {
             <Button
               size="lg"
               onClick={abrirWizard}
-              className="group mt-8 px-8 py-6 text-base font-semibold"
+              className="group mt-8 px-8 py-6 text-base font-semibold uppercase tracking-wide"
             >
               <span className="flex items-center gap-2">
                 Falar com o ScribIA
