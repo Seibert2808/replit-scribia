@@ -200,9 +200,9 @@ export default function PalestrantesLandingPage() {
                 </p>
 
                 <p className="mt-3 max-w-xl text-base leading-relaxed text-muted-foreground">
-                  O ScribIA é a memória do evento. A sua fala vira livebook, resumo e cards que
-                  ficam com quem assistiu, e cada pessoa que entra pelo seu QR Code vira um lead
-                  seu, com nome, contato e o que ela usou e achou de você.
+                  O ScribIA é a memória dos eventos. A sua fala vira livebooks, playbooks,
+                  resumos, materiais para redes sociais e cada pessoa que entra pelo seu QR Code
+                  vira um lead seu, com nome, contato e o que ela usou e achou de você.
                 </p>
 
                 <div className="mt-8 flex flex-wrap gap-3">
