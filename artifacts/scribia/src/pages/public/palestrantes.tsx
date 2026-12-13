@@ -318,6 +318,20 @@ export default function PalestrantesLandingPage() {
           </div>
         </section>
 
+        {/* ------------------------------------------- cta antes de como funciona */}
+        <section className="border-b border-border">
+          <div className="mx-auto max-w-4xl px-4 sm:px-8 py-10 text-center">
+            <a href="#planos">
+              <Button size="lg" className="group px-8 py-6 text-base font-semibold">
+                <span className="flex items-center gap-2">
+                  Quero ter o ScribIA
+                  <ChevronRight className="h-5 w-5 transition-transform group-hover:translate-x-1" />
+                </span>
+              </Button>
+            </a>
+          </div>
+        </section>
+
         {/* ---------------------------------------------------- como funciona */}
         <section className="border-b border-border">
           <div className="mx-auto max-w-4xl px-4 sm:px-8 py-16">
