@@ -127,12 +127,16 @@ const passos = [
  * numa pagina publica — conferir de novo antes de trocar os links.
  *
  * 🔄 13/12/2026: modelo de preco mudou (R$ 150 por palestra ate 4h, pacote
- * de 10 por R$ 1.200 — ver reference_scribia_precos na memoria). Ela editou
- * o preco destes mesmos dois links direto no painel do Stripe (conta que
- * loga pelo Gmail, CNPJ S2 Solucoes I.S. confirmado), as URLs nao mudaram.
+ * de 10 por R$ 1.200 — ver reference_scribia_precos na memoria).
+ *
+ * ⚠️ Price do Stripe e IMUTAVEL depois de usado numa transacao, e o Payment
+ * Link fica travado no Price que tinha quando foi criado — marcar um preco
+ * novo como "Padrao" no produto NAO muda os links que ja existem. Por isso
+ * os dois links abaixo viraram Payment Links NOVOS, um pra cada Price novo
+ * (R$ 150 avulsa, R$ 1.200 pacote).
  */
-const STRIPE_LINK_AVULSA = "https://buy.stripe.com/9B6aEX3J01nc7X302697G02"
-const STRIPE_LINK_PACOTE = "https://buy.stripe.com/4gM9ATdjA3vk9177uy97G01"
+const STRIPE_LINK_AVULSA = "https://buy.stripe.com/3cI8wP4N40j8917aGK97G03"
+const STRIPE_LINK_PACOTE = "https://buy.stripe.com/8x200jgvMd5U4KR8yC97G04"
 
 const containerVariants = {
   hidden: { opacity: 0 },
