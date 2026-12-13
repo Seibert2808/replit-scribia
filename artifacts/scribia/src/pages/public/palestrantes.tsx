@@ -126,12 +126,10 @@ const passos = [
  * Se um dos dois mudar no futuro, os botoes abaixo quebram em silencio
  * numa pagina publica — conferir de novo antes de trocar os links.
  *
- * 🔴 13/12/2026: o MODELO DE PRECO MUDOU (R$ 150 por palestra ate 4h,
- * pacote de 10 por R$ 1.200 — ver reference_scribia_precos na memoria),
- * mas estes dois links do Stripe ainda cobram os valores ANTIGOS (R$ 100
- * avulsa, R$ 900 pacote). Pagina e cobranca VAO DIVERGIR ate alguem criar
- * links novos no Stripe com os valores certos e trocar aqui. NAO PUBLICAR
- * sem resolver isso.
+ * 🔄 13/12/2026: modelo de preco mudou (R$ 150 por palestra ate 4h, pacote
+ * de 10 por R$ 1.200 — ver reference_scribia_precos na memoria). Ela editou
+ * o preco destes mesmos dois links direto no painel do Stripe (conta que
+ * loga pelo Gmail, CNPJ S2 Solucoes I.S. confirmado), as URLs nao mudaram.
  */
 const STRIPE_LINK_AVULSA = "https://buy.stripe.com/9B6aEX3J01nc7X302697G02"
 const STRIPE_LINK_PACOTE = "https://buy.stripe.com/4gM9ATdjA3vk9177uy97G01"
