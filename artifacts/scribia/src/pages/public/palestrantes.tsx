@@ -132,12 +132,11 @@ const passos = [
  * ⚠️ Price do Stripe e IMUTAVEL depois de usado numa transacao, e o Payment
  * Link fica travado no Price que tinha quando foi criado — marcar um preco
  * novo como "Padrao" no produto NAO muda os links que ja existem. Por isso
- * o link da AVULSA virou um Payment Link NOVO (R$ 150). O do PACOTE
- * continua o mesmo de antes; ela diz ter apontado o link pro Price novo de
- * R$ 1.200, mas isso ainda nao foi testado no checkout de verdade.
+ * os dois links abaixo viraram Payment Links NOVOS, um pra cada Price novo
+ * (R$ 150 avulsa, R$ 1.200 pacote).
  */
 const STRIPE_LINK_AVULSA = "https://buy.stripe.com/3cI8wP4N40j8917aGK97G03"
-const STRIPE_LINK_PACOTE = "https://buy.stripe.com/4gM9ATdjA3vk9177uy97G01"
+const STRIPE_LINK_PACOTE = "https://buy.stripe.com/8x200jgvMd5U4KR8yC97G04"
 
 const containerVariants = {
   hidden: { opacity: 0 },
