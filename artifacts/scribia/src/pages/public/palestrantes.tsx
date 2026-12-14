@@ -76,7 +76,7 @@ const entregas = [
     icon: Users,
     titulo: "A lista de quem te procurou",
     texto:
-      "Nome e contato de quem entrou na sua palestra e autorizou a identificação, com o que cada pessoa abriu do seu material.",
+      "Nome e contato de quem entrou na sua palestra e autorizou a identificação, com o que cada pessoa abriu do seu material. Leads quentes, mornos e frios.",
   },
   {
     icon: Flame,
