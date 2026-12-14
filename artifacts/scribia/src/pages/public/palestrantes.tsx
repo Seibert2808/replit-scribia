@@ -184,7 +184,7 @@ export default function PalestrantesLandingPage() {
                 </span>
 
                 <h1 className="mt-5 text-3xl font-extrabold leading-[1.15] md:text-[2.7rem]">
-                  Você palestrante sabe como causar um{" "}
+                  Você, palestrante, sabe como causar um{" "}
                   <span
                     className="bg-clip-text text-transparent"
                     style={{ backgroundImage: GRADIENTE_MARCA_CLARO }}
