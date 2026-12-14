@@ -51,11 +51,12 @@ import {
  */
 
 const perguntas = [
-  "Quem ainda lembra do que você ensinou, duas semanas depois do evento?",
-  "O que sobrou da sua fala, além das fotos e do crachá?",
+  "Você consegue postar o que apresentou assim que desce do palco?",
+  "Você consegue criar material diferente para cada tema e evento que vai?",
+  "Quem da plateia ainda lembra do que você ensinou duas semanas depois do evento?",
+  "Você consegue contatar o público depois?",
   "Quantas pessoas da plateia você consegue nomear hoje?",
-  "Como provar, numa proposta, o que você entregou no palco?",
-  "Seu conhecimento continua em ação mesmo depois que você desce do palco.",
+  "Seu conhecimento continua gerando valor depois que você desce do palco?",
 ]
 
 const entregas = [
