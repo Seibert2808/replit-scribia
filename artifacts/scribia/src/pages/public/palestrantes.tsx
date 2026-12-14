@@ -68,9 +68,9 @@ const entregas = [
   },
   {
     icon: Sparkles,
-    titulo: "Cards com a sua frase",
+    titulo: "Materiais para suas redes sociais",
     texto:
-      "A frase que você escolher vira arte para redes sociais, com a sua foto e o seu nome. Divulgação pronta, que você não precisou produzir.",
+      "As frases de impacto viram posts, stories e videos, com a sua foto e o seu nome. Divulgação pronta, a partir da sua fala, que você não precisou produzir.",
   },
   {
     icon: Users,
