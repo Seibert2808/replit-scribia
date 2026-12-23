@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button"
 import { PublicHeader } from "@/components/layout/public-header"
 import Footer from "@/components/sections/Footer"
 import { LeadWizardDialog } from "@/components/lead-wizard-dialog"
+import { NatalPromoDialog } from "@/components/natal-promo-dialog"
 import { PalestrantesDestaque } from "@/components/sections/PalestrantesDestaque"
 import { FUNDO_PORTFOLIO, GRADIENTE_MARCA, GRADIENTE_MARCA_CLARO } from "@/utils/paleta"
 import palestraRetrato from "@/assets/images/Nicolai_Site.png"
@@ -146,6 +147,12 @@ const passos = [
 const STRIPE_LINK_AVULSA = "https://buy.stripe.com/3cI8wP4N40j8917aGK97G03"
 const STRIPE_LINK_PACOTE = "https://buy.stripe.com/8x200jgvMd5U4KR8yC97G04"
 
+// Popup da campanha de Natal: some sozinho depois do prazo, sem precisar de
+// deploy novo em 26/12. Mostra 1x por sessão (sessionStorage), não a cada
+// troca de página.
+const NATAL_PROMO_PRAZO = new Date("2026-12-25T23:59:59-03:00").getTime()
+const NATAL_PROMO_SESSION_KEY = "scribia_popup_natal_2026"
+
 const containerVariants = {
   hidden: { opacity: 0 },
   visible: { opacity: 1, transition: { staggerChildren: 0.08 } },
@@ -158,9 +165,21 @@ const itemVariants = {
 
 export default function PalestrantesLandingPage() {
   const [wizardOpen, setWizardOpen] = useState(false)
+  const [natalPromoOpen, setNatalPromoOpen] = useState(false)
 
   useEffect(() => {
     document.title = "ScribIA: Para palestrantes"
+  }, [])
+
+  useEffect(() => {
+    if (Date.now() > NATAL_PROMO_PRAZO) return
+    if (sessionStorage.getItem(NATAL_PROMO_SESSION_KEY)) return
+
+    const timer = setTimeout(() => {
+      setNatalPromoOpen(true)
+      sessionStorage.setItem(NATAL_PROMO_SESSION_KEY, "1")
+    }, 700)
+    return () => clearTimeout(timer)
   }, [])
 
   const abrirWizard = () => setWizardOpen(true)
@@ -565,6 +584,7 @@ export default function PalestrantesLandingPage() {
       <Footer />
 
       <LeadWizardDialog open={wizardOpen} onOpenChange={setWizardOpen} />
+      <NatalPromoDialog open={natalPromoOpen} onOpenChange={setNatalPromoOpen} />
     </div>
   )
 }
