@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button"
 import { PublicHeader } from "@/components/layout/public-header"
 import Footer from "@/components/sections/Footer"
 import { LeadWizardDialog } from "@/components/lead-wizard-dialog"
-import { NatalPromoDialog } from "@/components/natal-promo-dialog"
+import { PromoSazonalDialog } from "@/components/promo-sazonal-dialog"
 import { PalestrantesDestaque } from "@/components/sections/PalestrantesDestaque"
 import { FUNDO_PORTFOLIO, GRADIENTE_MARCA, GRADIENTE_MARCA_CLARO } from "@/utils/paleta"
 import palestraRetrato from "@/assets/images/Nicolai_Site.png"
@@ -155,11 +155,11 @@ const STRIPE_LINK_PACOTE = "https://buy.stripe.com/8x200jgvMd5U4KR8yC97G04"
 // do mesmo jeito que o Stripe.
 const MERCADOPAGO_LINK_PACOTE_PARCELADO = "https://mpago.li/2kLoyWg"
 
-// Popup da campanha de Natal: some sozinho depois do prazo, sem precisar de
-// deploy novo em 26/12. Mostra 1x por sessão (sessionStorage), não a cada
-// troca de página.
-const NATAL_PROMO_PRAZO = new Date("2026-12-25T23:59:59-03:00").getTime()
-const NATAL_PROMO_SESSION_KEY = "scribia_popup_natal_2026"
+// Popup de promoção sazonal (Natal 2026, agora Ano Novo 2027): some sozinho
+// depois do prazo, sem precisar de deploy novo no dia seguinte. Mostra 1x
+// por sessão (sessionStorage), não a cada troca de página.
+const PROMO_SAZONAL_PRAZO = new Date("2027-01-01T23:59:59-03:00").getTime()
+const PROMO_SAZONAL_SESSION_KEY = "scribia_popup_promo_2027_01"
 
 const containerVariants = {
   hidden: { opacity: 0 },
@@ -173,19 +173,19 @@ const itemVariants = {
 
 export default function PalestrantesLandingPage() {
   const [wizardOpen, setWizardOpen] = useState(false)
-  const [natalPromoOpen, setNatalPromoOpen] = useState(false)
+  const [promoSazonalOpen, setPromoSazonalOpen] = useState(false)
 
   useEffect(() => {
     document.title = "ScribIA: Para palestrantes"
   }, [])
 
   useEffect(() => {
-    if (Date.now() > NATAL_PROMO_PRAZO) return
-    if (sessionStorage.getItem(NATAL_PROMO_SESSION_KEY)) return
+    if (Date.now() > PROMO_SAZONAL_PRAZO) return
+    if (sessionStorage.getItem(PROMO_SAZONAL_SESSION_KEY)) return
 
     const timer = setTimeout(() => {
-      setNatalPromoOpen(true)
-      sessionStorage.setItem(NATAL_PROMO_SESSION_KEY, "1")
+      setPromoSazonalOpen(true)
+      sessionStorage.setItem(PROMO_SAZONAL_SESSION_KEY, "1")
     }, 700)
     return () => clearTimeout(timer)
   }, [])
@@ -601,7 +601,7 @@ export default function PalestrantesLandingPage() {
       <Footer />
 
       <LeadWizardDialog open={wizardOpen} onOpenChange={setWizardOpen} />
-      <NatalPromoDialog open={natalPromoOpen} onOpenChange={setNatalPromoOpen} />
+      <PromoSazonalDialog open={promoSazonalOpen} onOpenChange={setPromoSazonalOpen} />
     </div>
   )
 }
