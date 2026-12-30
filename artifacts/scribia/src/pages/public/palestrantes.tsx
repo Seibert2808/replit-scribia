@@ -147,6 +147,14 @@ const passos = [
 const STRIPE_LINK_AVULSA = "https://buy.stripe.com/3cI8wP4N40j8917aGK97G03"
 const STRIPE_LINK_PACOTE = "https://buy.stripe.com/8x200jgvMd5U4KR8yC97G04"
 
+// Parcelamento do Pacote de 10 Palestras (R$ 1.200, até 6x no cartao): o
+// Stripe nao faz parcelamento de cartao no Brasil, so a vista. Link fixo
+// do Mercado Pago, conta dedicada so a este produto (confirmado com ela em
+// 29/12/2026) — quem compra por aqui cai no webhook
+// mercadopago-checkout-palestrante (scribia-prod), que cria conta e Palco
+// do mesmo jeito que o Stripe.
+const MERCADOPAGO_LINK_PACOTE_PARCELADO = "https://mpago.li/2kLoyWg"
+
 // Popup da campanha de Natal: some sozinho depois do prazo, sem precisar de
 // deploy novo em 26/12. Mostra 1x por sessão (sessionStorage), não a cada
 // troca de página.
@@ -527,6 +535,15 @@ export default function PalestrantesLandingPage() {
                   </Button>
                 </a>
               </div>
+              <a
+                href={MERCADOPAGO_LINK_PACOTE_PARCELADO}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 text-sm font-medium text-primary underline-offset-4 hover:underline"
+              >
+                ou parcele o Pacote em até 6x no cartão
+                <ChevronRight className="h-4 w-4" />
+              </a>
               <p className="text-xs text-muted-foreground">
                 Valor fixo por palestra, sem cobrança por lead.
               </p>
